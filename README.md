@@ -1,0 +1,38 @@
+# AI Resume Roaster
+
+Production-ready Next.js application for PDF resume analysis using `pdf-parse`, Groq, Google OAuth, Prisma, and Supabase PostgreSQL.
+
+## Supabase setup
+
+1. Open the Supabase project dashboard and confirm the project is active.
+2. Open **Project Settings > Database** and copy:
+   - the direct connection string for `DIRECT_DATABASE_URL`
+   - a pooled connection string for `DATABASE_URL`
+3. For Prisma migrations, use the direct connection on port `5432`.
+4. For application runtime, use the transaction pooler on port `6543`.
+5. Add both URLs to `.env.local`.
+6. Apply the included migration:
+
+```powershell
+npm run db:migrate:deploy
+npm run dev
+```
+
+For development, `npm run db:push` may also be used.
+
+## Environment
+
+- `DATABASE_URL`: Supabase pooled PostgreSQL connection string.
+- `DIRECT_DATABASE_URL`: Supabase direct PostgreSQL connection string used for migrations.
+- `NEXTAUTH_URL`, `NEXTAUTH_SECRET`: NextAuth configuration.
+- `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`: Google OAuth credentials.
+- `GROQ_API_KEY`: server-side Groq API key.
+- `GROQ_MODEL`: defaults to `openai/gpt-oss-20b`.
+
+## Flow
+
+1. Authenticate with Google.
+2. Upload a PDF up to 5 MB.
+3. The server validates the signature and extracts text with `pdf-parse`.
+4. Extracted text is sent to Groq using the configured chat model.
+5. The validated JSON analysis is saved in Supabase PostgreSQL through Prisma.
