@@ -1,9 +1,11 @@
 {
   "/_app": "pages/_app.js",
-  "/_document": "pages/_document.js",
   "/_error": "pages/_error.js",
-  "/upload": "pages/upload.js",
+  "/_document": "pages/_document.js",
+  "/": "pages/index.js",
   "/api/auth/[...nextauth]": "pages/api/auth/[...nextauth].js",
+  "/upload": "pages/upload.js",
   "/api/analyses": "pages/api/analyses.js",
-  "/": "pages/index.js"
+  "/api/upload": "pages/api/upload.js",
+  "/feedback/[id]": "pages/feedback/[id].js"
 }

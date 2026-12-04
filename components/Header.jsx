@@ -18,7 +18,7 @@ export default function Header() {
               Sign out
             </button>
           ) : (
-            <button onClick={() => signIn('google')} className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-bold text-white">
+            <button onClick={() => signIn('google', { callbackUrl: '/upload' })} className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-bold text-white">
               Sign in
             </button>
           )}
