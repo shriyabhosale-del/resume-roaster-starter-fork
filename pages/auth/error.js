@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 export default function AuthError() {
   const router = useRouter();
   const code = typeof router.query.error === 'string' ? router.query.error : 'Server configuration';
-  const isOAuth = code === 'OAuthCallback' || code === 'OAuthSignin' || code === 'OAuthCreateAccount';
+  const isOAuth = code === 'OAuthCallback' || code === 'OAuthSignin' || code === 'OAuthCreateAccount' || code === 'Configuration';
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-slate-50 px-5">
@@ -23,6 +23,7 @@ export default function AuthError() {
             http://localhost:3000/api/auth/callback/google
           </code>
         )}
+        <p className="mt-3 text-xs font-bold text-slate-400">Error code: {code}</p>
         <div className="mt-6 flex justify-center gap-3">
           <Link href="/" className="rounded-xl border border-slate-200 px-5 py-3 font-bold text-slate-700">Back home</Link>
           <Link href="/upload" className="rounded-xl bg-indigo-600 px-5 py-3 font-bold text-white">Try again</Link>

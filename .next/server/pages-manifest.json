@@ -1,11 +1,1 @@
-{
-  "/_app": "pages/_app.js",
-  "/_error": "pages/_error.js",
-  "/_document": "pages/_document.js",
-  "/": "pages/index.js",
-  "/api/auth/[...nextauth]": "pages/api/auth/[...nextauth].js",
-  "/upload": "pages/upload.js",
-  "/api/analyses": "pages/api/analyses.js",
-  "/api/upload": "pages/api/upload.js",
-  "/feedback/[id]": "pages/feedback/[id].js"
-}
+{"/_app":"pages/_app.js","/_error":"pages/_error.js","/api/analyses":"pages/api/analyses.js","/api/roast":"pages/api/roast.js","/auth/error":"pages/auth/error.html","/upload":"pages/upload.html","/":"pages/index.html","/api/upload":"pages/api/upload.js","/api/auth/[...nextauth]":"pages/api/auth/[...nextauth].js","/feedback/[id]":"pages/feedback/[id].js","/_document":"pages/_document.js","/404":"pages/404.html"}
