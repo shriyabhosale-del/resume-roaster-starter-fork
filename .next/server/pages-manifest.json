@@ -1,7 +1,5 @@
 {
   "/_error": "pages/_error.js",
-  "/_document": "pages/_document.js",
   "/_app": "pages/_app.js",
-  "/feedback/[id]": "pages/feedback/[id].js",
-  "/api/auth/[...nextauth]": "pages/api/auth/[...nextauth].js"
+  "/_document": "pages/_document.js"
 }

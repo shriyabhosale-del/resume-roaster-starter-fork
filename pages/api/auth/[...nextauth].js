@@ -18,9 +18,9 @@ export const authOptions = {
     })
   ],
   session: { strategy: 'jwt' },
-  secret: process.env.NEXTAUTH_SECRET,
+  secret: process.env.NEXTAUTH_SECRET || process.env.AUTH_SECRET,
   trustHost: true,
-  debug: process.env.NODE_ENV === 'development',
+  debug: false,
   callbacks: {
     async signIn({ user, account, profile }) {
       if (!user?.email || account?.provider !== 'google') return false;

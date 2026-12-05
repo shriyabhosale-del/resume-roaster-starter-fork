@@ -36,3 +36,26 @@ For development, `npm run db:push` may also be used.
 3. The server validates the signature and extracts text with `pdf-parse`.
 4. Extracted text is sent to Groq using the configured chat model.
 5. The validated JSON analysis is saved in Supabase PostgreSQL through Prisma.
+
+## Vercel Google OAuth
+
+Set these environment variables in Vercel for every environment:
+
+- `NEXTAUTH_URL=https://your-production-domain.vercel.app`
+- `NEXTAUTH_SECRET=<long-random-secret>`
+- `GOOGLE_CLIENT_ID=<Google OAuth client ID>`
+- `GOOGLE_CLIENT_SECRET=<Google OAuth client secret>`
+- `DATABASE_URL=<Supabase pooler URL on port 6543>`
+- `DIRECT_DATABASE_URL=<Supabase migration URL on port 5432>`
+
+Register the deployed callback in Google Cloud:
+
+`https://your-production-domain.vercel.app/api/auth/callback/google`
+
+For local development use:
+
+`NEXTAUTH_URL=http://localhost:3000`
+
+and register:
+
+`http://localhost:3000/api/auth/callback/google`
