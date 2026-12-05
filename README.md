@@ -37,20 +37,22 @@ For development, `npm run db:push` may also be used.
 4. Extracted text is sent to Groq using the configured chat model.
 5. The validated JSON analysis is saved in Supabase PostgreSQL through Prisma.
 
-## Vercel Google OAuth
+## Vercel authentication setup
 
-Set these environment variables in Vercel for every environment:
+Set these variables on the Vercel project for both Preview and Production deployments:
 
-- `NEXTAUTH_URL=https://your-production-domain.vercel.app`
-- `NEXTAUTH_SECRET=<long-random-secret>`
-- `GOOGLE_CLIENT_ID=<Google OAuth client ID>`
-- `GOOGLE_CLIENT_SECRET=<Google OAuth client secret>`
-- `DATABASE_URL=<Supabase pooler URL on port 6543>`
-- `DIRECT_DATABASE_URL=<Supabase migration URL on port 5432>`
+- `NEXTAUTH_URL` — the exact HTTPS deployment or custom-domain origin
+- `NEXTAUTH_SECRET` — a generated random secret
+- `GOOGLE_CLIENT_ID` — the OAuth client ID
+- `GOOGLE_CLIENT_SECRET` — the OAuth client secret
 
-Register the deployed callback in Google Cloud:
+Redeploy after saving environment variables. Verify configuration without exposing secrets:
 
-`https://your-production-domain.vercel.app/api/auth/callback/google`
+`https://your-domain.vercel.app/api/auth-config`
+
+The callback must exactly match the Google OAuth authorized redirect URI:
+
+`https://your-domain.vercel.app/api/auth/callback/google`
 
 For local development use:
 

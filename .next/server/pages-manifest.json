@@ -1,5 +1,1 @@
-{
-  "/_error": "pages/_error.js",
-  "/_app": "pages/_app.js",
-  "/_document": "pages/_document.js"
-}
+{"/_app":"pages/_app.js","/_error":"pages/_error.js","/api/analyses":"pages/api/analyses.js","/api/auth-config":"pages/api/auth-config.js","/api/roast":"pages/api/roast.js","/auth/error":"pages/auth/error.html","/":"pages/index.html","/upload":"pages/upload.html","/api/auth/[...nextauth]":"pages/api/auth/[...nextauth].js","/api/upload":"pages/api/upload.js","/feedback/[id]":"pages/feedback/[id].js","/_document":"pages/_document.js","/404":"pages/404.html"}
