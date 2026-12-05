@@ -1,1 +1,1 @@
-{"version":1,"functions":{"/feedback/[id]":{},"/api/auth/[...nextauth]":{},"/api/upload":{}}}
+{"version":1,"functions":{"/api/auth/[...nextauth]":{},"/feedback/[id]":{},"/api/upload":{}}}

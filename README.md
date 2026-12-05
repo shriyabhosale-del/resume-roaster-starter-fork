@@ -20,6 +20,26 @@ npm run dev
 
 For development, `npm run db:push` may also be used.
 
+## Supabase migrations
+
+Set these in Vercel exactly for the same Supabase project:
+
+- `DATABASE_URL`: Supabase pooler URL, port `6543`, for runtime.
+- `DIRECT_DATABASE_URL`: Supabase pooler URL, port `5432`, for migrations.
+
+The build runs `prisma migrate deploy`, so tables are created during deployment.
+
+After deployment, verify database connectivity at:
+
+`https://YOUR-DOMAIN/api/db-status`
+
+For local migration:
+
+```powershell
+npm run db:migrate:deploy
+npm run dev
+```
+
 ## Environment
 
 - `DATABASE_URL`: Supabase pooled PostgreSQL connection string.
