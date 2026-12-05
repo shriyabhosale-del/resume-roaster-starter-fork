@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 export default function AuthError() {
   const router = useRouter();
   const code = typeof router.query.error === 'string' ? router.query.error : 'Server configuration';
-  const isOAuth = code === 'OAuthCallback' || code === 'OAuthSignin' || code === 'OAuthCreateAccount' || code === 'Configuration';
+  const isOAuth = code === 'OAuthCallback' || code === 'OAuthSignin' || code === 'OAuthCreateAccount';
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-slate-50 px-5">
